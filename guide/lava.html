@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приём оплат через lava.top — Tourbot</title>
+    <link rel="stylesheet" href="/guide/payments.css">
+</head>
+<body>
+    <nav>
+        <div>
+            <a href="/">Главная</a>
+            <a href="/guide">Для гидов</a>
+            <a href="/guide/pricing">Тарифы</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Приём оплат через lava.top</h1>
+            <p>Как подключить lava.top к туру в TourBot</p>
+        </header>
+
+        <div class="nav-toc">
+            <h3>Содержание</h3>
+            <ul>
+                <li><a href="#how">Как это работает</a></li>
+                <li><a href="#product">Шаг 1. Товар и тарифы в lava.top</a></li>
+                <li><a href="#key">Шаг 2. API-ключ</a></li>
+                <li><a href="#webhook">Шаг 3. Вебхук</a></li>
+                <li><a href="#tour">Шаг 4. Провайдер и тарифы тура</a></li>
+                <li><a href="#tourist">Где турист покупает</a></li>
+                <li><a href="#refunds">Возвраты</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <h2 id="how">Как это работает</h2>
+            <p>Я расскажу, что нужно сделать в lava.top и в админ-панели TourBot, чтобы туристы оплачивали ваш тур.</p>
+            <ul>
+                <li>Деньги туриста приходят на ваш аккаунт lava.top. TourBot их не получает.</li>
+                <li>Комиссия lava.top — 8%.</li>
+                <li>Минимальная цена — 5 €.</li>
+                <li>Турист платит российской картой в рублях или зарубежной Visa/Mastercard в евро.</li>
+                <li>Цену вы ставите одну, lava.top пересчитывает её сама. Если хотите, в товаре можно задать свою цену в другой валюте.</li>
+                <li>Турист вводит email на странице оплаты TourBot. Email передаётся lava.top, TourBot его не хранит.</li>
+            </ul>
+            <div class="warning">
+                <p><strong>Тестового режима у lava.top нет.</strong> Каждая оплата — настоящая.</p>
+            </div>
+
+            <h2 id="product">Шаг 1. Товар и тарифы в lava.top</h2>
+            <div class="step">
+                <ol>
+                    <li>Создайте в lava.top один товар на тур.</li>
+                    <li>Внутри товара нажмите <strong>«Создать несколько тарифов»</strong> и добавьте нужные тарифы.</li>
+                </ol>
+            </div>
+            <div class="shot-todo">СКРИНШОТ: тарифы товара в lava.top</div>
+            <div class="highlight">
+                <p>В названии и описании пишите «аудиотур». Не пишите «экскурсия с гидом» или «живая экскурсия», иначе товар не пройдёт модерацию.</p>
+            </div>
+            <div class="warning">
+                <ul>
+                    <li>Опция «Цена по запросу через API» не поддерживается.</li>
+                    <li>Не включайте «Показать на моей странице»: если турист купит прямо в lava.top, TourBot эту покупку не увидит.</li>
+                </ul>
+            </div>
+
+            <h2 id="key">Шаг 2. API-ключ</h2>
+            <div class="step">
+                <ol>
+                    <li>В lava.top откройте <strong>Интеграции → API</strong> и нажмите <strong>«Создать API key»</strong>.</li>
+                    <li>Сразу скопируйте ключ.</li>
+                    <li>В админ-панели TourBot откройте <strong>«Платежи и баланс» → lava.top</strong> и вставьте ключ.</li>
+                </ol>
+            </div>
+            <div class="shot-todo">СКРИНШОТ: создание API-ключа в lava.top</div>
+            <div class="warning">
+                <p>После сохранения lava.top ключ больше не покажет. Скопируйте его до того, как закроете окно.</p>
+            </div>
+            <div class="shot-todo">СКРИНШОТ: карточка lava.top в админ-панели TourBot</div>
+
+            <h2 id="webhook">Шаг 3. Вебхук</h2>
+            <div class="step">
+                <ol>
+                    <li>В lava.top откройте <strong>Интеграции → API</strong>, нажмите три точки у ключа и выберите <strong>«Добавить Webhook»</strong>.</li>
+                    <li>URL и «Ключ для вебхука» возьмите из карточки lava.top в админ-панели TourBot.</li>
+                    <li>Аутентификация: <strong>«API key вашего сервиса»</strong>.</li>
+                    <li>События:
+                        <ul>
+                            <li>«Успешная оплата»</li>
+                            <li>«Неуспешная оплата»</li>
+                            <li>«Успешный возврат»</li>
+                            <li>«Получен запрос на чарджбэк»</li>
+                        </ul>
+                    </li>
+                    <li>Сохраните вебхук и в карточке lava.top в админ-панели поставьте галочку «вебхук добавлен».</li>
+                </ol>
+            </div>
+            <div class="shot-todo">СКРИНШОТ: окно добавления вебхука в lava.top</div>
+            <div class="info">
+                <p>Если вы замените API-ключ, вебхук нужно добавить заново.</p>
+            </div>
+
+            <h2 id="tour">Шаг 4. Провайдер и тарифы тура</h2>
+            <div class="step">
+                <ol>
+                    <li>В настройках тура выберите провайдером <strong>lava.top</strong>.</li>
+                    <li>В каждом тарифе тура выберите тариф товара из lava.top и валюту. Цена подставится сама.</li>
+                    <li>Число людей и срок доступа задаёте вы.</li>
+                </ol>
+            </div>
+            <div class="shot-todo">СКРИНШОТ: выбор товара lava.top в тарифе тура</div>
+
+            <h2 id="tourist">Где турист покупает</h2>
+            <ul>
+                <li>в боте;</li>
+                <li>в каталоге;</li>
+                <li>в браузерной версии тура.</li>
+            </ul>
+            <div class="shot-todo">СКРИНШОТ: страница оплаты TourBot для туриста</div>
+
+            <h2 id="refunds">Возвраты</h2>
+            <p>Возвраты делаются в lava.top.</p>
+            <ul>
+                <li>Полный возврат закрывает туристу доступ к туру.</li>
+                <li>Частичный возврат доступ не закрывает.</li>
+                <li>О возврате вы получите уведомление.</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p><strong>TourBot</strong></p>
+            <p><a href="https://tourbot.online" style="color: #667eea;">tourbot.online</a></p>
+        </footer>
+    </div>
+</body>
+</html>
