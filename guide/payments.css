@@ -189,10 +189,28 @@ code {
     text-decoration: underline;
 }
 
-/* Скриншоты */
+/* Скриншоты: подложка отделяет примеры от текста */
+.shot-frame {
+    background: #eef0fb;
+    border: 1px solid #d5daf5;
+    border-radius: 10px;
+    padding: 12px 16px 16px;
+    margin: 20px 0;
+}
+
+.shot-frame figcaption {
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #667eea;
+    margin-bottom: 8px;
+}
+
 .shot {
     display: block;
-    margin: 1rem auto;
+    margin: 12px auto 0;
+    background: white;
     border-radius: 8px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     max-width: 100%;
