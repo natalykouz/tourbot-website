@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как принимать оплату за аудиотур: Tribute, Stripe, lava.top — TourBot</title>
+    <meta name="description" content="Сравнение способов оплаты аудиотуров для гидов TourBot: Tribute, Stripe и lava.top. Кому что подходит и как подключить.">
+    <link rel="canonical" href="https://tourbot.online/guide/payments">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tourbot.online/guide/payments">
+    <meta property="og:title" content="Как принимать оплату за аудиотур: Tribute, Stripe, lava.top — TourBot">
+    <meta property="og:description" content="Сравнение способов оплаты аудиотуров для гидов TourBot: Tribute, Stripe и lava.top. Кому что подходит и как подключить.">
+    <meta property="og:image" content="https://tourbot.online/logo.png">
+    <link rel="stylesheet" href="/guide/payments.css?v=20261218-2">
+</head>
+<body>
+    <nav>
+        <div>
+            <a href="/">Главная</a>
+            <a href="/guide">Для гидов</a>
+            <a href="/guide/pricing">Тарифы</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Приём оплат от туристов</h1>
+            <p>Какой платёжный сервис подключить к туру</p>
+        </header>
+
+        <div class="content">
+            <p>Деньги туриста идут напрямую на ваш аккаунт в платёжном сервисе. TourBot их не получает.</p>
+            <p>Сервис выбирается для каждого тура отдельно в админ-панели.</p>
+
+            <div class="providers">
+                <div class="provider-card">
+                    <h2>Tribute</h2>
+                    <ul>
+                        <li>Турист оплачивает на странице Tribute.</li>
+                        <li>Туристу нужен Telegram: доступ открывается в боте.</li>
+                        <li>Цена задаётся в товаре Tribute.</li>
+                    </ul>
+                    <a class="card-link" href="/guide/tribute">Как подключить Tribute →</a>
+                </div>
+
+                <div class="provider-card">
+                    <h2>Stripe</h2>
+                    <ul>
+                        <li>Нужен свой аккаунт Stripe.</li>
+                        <li>Telegram туристу не обязателен.</li>
+                        <li>Цена берётся из тарифа в TourBot.</li>
+                    </ul>
+                    <a class="card-link" href="/guide/stripe">Как подключить Stripe →</a>
+                </div>
+
+                <div class="provider-card">
+                    <h2>lava.top</h2>
+                    <ul>
+                        <li>Российские карты — в рублях, зарубежные Visa/Mastercard — в евро.</li>
+                        <li>Telegram туристу не обязателен.</li>
+                        <li>Комиссия lava.top — 8%, минимальная цена — 5 €.</li>
+                    </ul>
+                    <a class="card-link" href="/guide/lava">Как подключить lava.top →</a>
+                </div>
+
+                <div class="provider-card">
+                    <h2>Без онлайн-оплаты</h2>
+                    <ul>
+                        <li>Турист связывается с вами, вы выдаёте ему пароль.</li>
+                        <li>Тарифы в TourBot для этого не нужны.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>TourBot</strong></p>
+            <p><a href="https://tourbot.online" style="color: #667eea;">tourbot.online</a></p>
+        </footer>
+    </div>
+</body>
+</html>
