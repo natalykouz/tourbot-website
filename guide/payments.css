@@ -189,16 +189,22 @@ code {
     text-decoration: underline;
 }
 
-/* Метка на месте будущего скриншота */
-.shot-todo {
-    border: 3px dashed #dc3545;
-    background: #fff5f5;
-    color: #dc3545;
-    font-weight: 700;
-    text-align: center;
-    padding: 30px 15px;
-    margin: 20px 0;
+/* Скриншоты */
+.shot {
+    display: block;
+    margin: 1rem auto;
     border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    max-width: 100%;
+    height: auto;
+}
+
+.shot-narrow {
+    max-width: 300px;
+}
+
+.shot-medium {
+    max-width: 460px;
 }
 
 footer {

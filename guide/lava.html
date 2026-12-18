@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Как принимать оплату за аудиотур через lava.top — TourBot</title>
     <meta name="description" content="Пошаговая инструкция для гидов: подключение lava.top к TourBot, оплата российскими и зарубежными картами, вебхук, тарифы и возвраты.">
-    <!-- убрать после скриншотов -->
-    <meta name="robots" content="noindex">
     <link rel="canonical" href="https://tourbot.online/guide/lava">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tourbot.online/guide/lava">
@@ -64,7 +62,8 @@
                     <li>Внутри товара нажмите <strong>«Создать несколько тарифов»</strong> и добавьте нужные тарифы.</li>
                 </ol>
             </div>
-            <div class="shot-todo" data-alt="Товар аудиотура в lava.top с несколькими тарифами">СКРИНШОТ: тарифы товара в lava.top<br><small>alt: Товар аудиотура в lava.top с несколькими тарифами</small></div>
+            <img class="shot shot-medium" src="https://tourbot.b-cdn.net/website/lava1.webp" alt="Товар аудиотура в lava.top с несколькими тарифами" width="800" height="587" loading="lazy">
+            <img class="shot shot-medium" src="https://tourbot.b-cdn.net/website/lava2.webp" alt="Тариф товара в lava.top: название, описание и цена в евро" width="800" height="375" loading="lazy">
             <div class="highlight">
                 <p>Укажите в названии и описании, что это онлайн-продукт, например «аудиотур» или «онлайн-аудиоэкскурсия». Не пишите «экскурсия с гидом» или «живая экскурсия»: такой товар может не пройти модерацию.</p>
             </div>
@@ -79,15 +78,16 @@
             <div class="step">
                 <ol>
                     <li>В lava.top откройте <strong>Интеграции → API</strong> и нажмите <strong>«Создать API key»</strong>.</li>
+                    <li>Комментарий: например, «Подключение TourBot». Ключ создаётся сразу, даже если закрыть окно крестиком. Лишние ключи блокируйте: три точки → «Заблокировать API».</li>
                     <li>Сразу скопируйте ключ.</li>
                     <li>В админ-панели TourBot откройте <strong>«Платежи и баланс» → lava.top</strong> и вставьте ключ.</li>
                 </ol>
             </div>
-            <div class="shot-todo" data-alt="Раздел Интеграции → API в lava.top, кнопка «Создать API key»">СКРИНШОТ: создание API-ключа в lava.top<br><small>alt: Раздел Интеграции → API в lava.top, кнопка «Создать API key»</small></div>
+            <img class="shot shot-medium" src="https://tourbot.b-cdn.net/website/lava3.webp" alt="Раздел Интеграции → API в lava.top, кнопка «Создать API key»" width="800" height="419" loading="lazy">
             <div class="warning">
                 <p>После сохранения lava.top ключ больше не покажет. Скопируйте его до того, как закроете окно.</p>
             </div>
-            <div class="shot-todo" data-alt="Карточка lava.top в разделе «Платежи и баланс» админ-панели TourBot: поле ключа, URL и ключ для вебхука">СКРИНШОТ: карточка lava.top в админ-панели TourBot<br><small>alt: Карточка lava.top в разделе «Платежи и баланс» админ-панели TourBot: поле ключа, URL и ключ для вебхука</small></div>
+            <img class="shot shot-narrow" src="https://tourbot.b-cdn.net/website/lava4.webp" alt="Карточка lava.top в разделе «Платежи и баланс» админ-панели TourBot: поле API-ключа" width="800" height="524" loading="lazy">
 
             <h2 id="webhook">Шаг 3. Вебхук</h2>
             <div class="step">
@@ -107,7 +107,8 @@
                     <li>Сохраните вебхук и в карточке lava.top в админ-панели поставьте галочку «вебхук добавлен».</li>
                 </ol>
             </div>
-            <div class="shot-todo" data-alt="Окно «Добавить Webhook» в lava.top: URL, аутентификация «API key вашего сервиса» и четыре события">СКРИНШОТ: окно добавления вебхука в lava.top<br><small>alt: Окно «Добавить Webhook» в lava.top: URL, аутентификация «API key вашего сервиса» и четыре события</small></div>
+            <img class="shot shot-medium" src="https://tourbot.b-cdn.net/website/lava5.webp" alt="Окно «Добавить Webhook» в lava.top: URL, аутентификация «API key вашего сервиса» и четыре события" width="748" height="600" loading="lazy">
+            <img class="shot shot-narrow" src="https://tourbot.b-cdn.net/website/lava6.webp" alt="Блок «Вебхук» в карточке lava.top в админ-панели TourBot: адрес вебхука, ключ для вебхука и галочка «Вебхук добавлен в lava.top»" width="708" height="600" loading="lazy">
             <div class="info">
                 <p>Если вы замените API-ключ, вебхук нужно добавить заново.</p>
             </div>
@@ -120,7 +121,7 @@
                     <li>Число людей и срок доступа задаёте вы.</li>
                 </ol>
             </div>
-            <div class="shot-todo" data-alt="Тариф тура в TourBot: выбор тарифа товара lava.top и валюты">СКРИНШОТ: выбор товара lava.top в тарифе тура<br><small>alt: Тариф тура в TourBot: выбор тарифа товара lava.top и валюты</small></div>
+            <img class="shot shot-medium" src="https://tourbot.b-cdn.net/website/lava7.webp" alt="Тариф тура в TourBot: выбор тарифа товара lava.top и валюты" width="800" height="385" loading="lazy">
 
             <h2 id="tourist">Где турист покупает</h2>
             <ul>
@@ -128,7 +129,7 @@
                 <li>в каталоге;</li>
                 <li>в браузерной версии тура.</li>
             </ul>
-            <div class="shot-todo" data-alt="Страница оплаты TourBot: поле email и кнопка оплаты через lava.top">СКРИНШОТ: страница оплаты TourBot для туриста<br><small>alt: Страница оплаты TourBot: поле email и кнопка оплаты через lava.top</small></div>
+            <img class="shot shot-medium" src="https://tourbot.b-cdn.net/website/lava8.webp" alt="Страница оплаты TourBot: поле email и кнопка оплаты через lava.top" width="601" height="600" loading="lazy">
 
             <h2 id="refunds">Возвраты</h2>
             <p>Возвраты делаются в lava.top.</p>
@@ -137,6 +138,7 @@
                 <li>Частичный возврат доступ не закрывает.</li>
                 <li>О возврате вы получите уведомление.</li>
             </ul>
+            <p>Как выводить деньги, смотрите в справке lava.top. Раздел допишу, когда проверю вывод сама.</p>
         </div>
 
         <footer>
