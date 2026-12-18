@@ -275,6 +275,29 @@ figure.shot figcaption {
     text-decoration: underline;
 }
 
+/* Реферальная кнопка — в стиле .btn-success из tribute.html */
+.btn-ref {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.3s;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.btn-ref:hover {
+    background: #218838;
+}
+
+.provider-card .btn-ref {
+    align-self: flex-start;
+    margin: 0 0 12px;
+}
+
 footer {
     text-align: center;
     padding: 30px;
