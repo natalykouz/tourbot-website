@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Приём оплат через lava.top — Tourbot</title>
+    <title>Как принимать оплату за аудиотур через lava.top — TourBot</title>
+    <meta name="description" content="Пошаговая инструкция для гидов: подключение lava.top к TourBot, оплата российскими и зарубежными картами, вебхук, тарифы и возвраты.">
+    <!-- убрать после скриншотов -->
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://tourbot.online/guide/lava">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tourbot.online/guide/lava">
+    <meta property="og:title" content="Как принимать оплату за аудиотур через lava.top — TourBot">
+    <meta property="og:description" content="Пошаговая инструкция для гидов: подключение lava.top к TourBot, оплата российскими и зарубежными картами, вебхук, тарифы и возвраты.">
+    <meta property="og:image" content="https://tourbot.online/logo.png">
     <link rel="stylesheet" href="/guide/payments.css">
 </head>
 <body>
@@ -56,7 +65,7 @@
                     <li>Внутри товара нажмите <strong>«Создать несколько тарифов»</strong> и добавьте нужные тарифы.</li>
                 </ol>
             </div>
-            <div class="shot-todo">СКРИНШОТ: тарифы товара в lava.top</div>
+            <div class="shot-todo" data-alt="Товар аудиотура в lava.top с несколькими тарифами">СКРИНШОТ: тарифы товара в lava.top<br><small>alt: Товар аудиотура в lava.top с несколькими тарифами</small></div>
             <div class="highlight">
                 <p>В названии и описании пишите «аудиотур». Не пишите «экскурсия с гидом» или «живая экскурсия», иначе товар не пройдёт модерацию.</p>
             </div>
@@ -75,11 +84,11 @@
                     <li>В админ-панели TourBot откройте <strong>«Платежи и баланс» → lava.top</strong> и вставьте ключ.</li>
                 </ol>
             </div>
-            <div class="shot-todo">СКРИНШОТ: создание API-ключа в lava.top</div>
+            <div class="shot-todo" data-alt="Раздел Интеграции → API в lava.top, кнопка «Создать API key»">СКРИНШОТ: создание API-ключа в lava.top<br><small>alt: Раздел Интеграции → API в lava.top, кнопка «Создать API key»</small></div>
             <div class="warning">
                 <p>После сохранения lava.top ключ больше не покажет. Скопируйте его до того, как закроете окно.</p>
             </div>
-            <div class="shot-todo">СКРИНШОТ: карточка lava.top в админ-панели TourBot</div>
+            <div class="shot-todo" data-alt="Карточка lava.top в разделе «Платежи и баланс» админ-панели TourBot: поле ключа, URL и ключ для вебхука">СКРИНШОТ: карточка lava.top в админ-панели TourBot<br><small>alt: Карточка lava.top в разделе «Платежи и баланс» админ-панели TourBot: поле ключа, URL и ключ для вебхука</small></div>
 
             <h2 id="webhook">Шаг 3. Вебхук</h2>
             <div class="step">
@@ -98,7 +107,7 @@
                     <li>Сохраните вебхук и в карточке lava.top в админ-панели поставьте галочку «вебхук добавлен».</li>
                 </ol>
             </div>
-            <div class="shot-todo">СКРИНШОТ: окно добавления вебхука в lava.top</div>
+            <div class="shot-todo" data-alt="Окно «Добавить Webhook» в lava.top: URL, аутентификация «API key вашего сервиса» и четыре события">СКРИНШОТ: окно добавления вебхука в lava.top<br><small>alt: Окно «Добавить Webhook» в lava.top: URL, аутентификация «API key вашего сервиса» и четыре события</small></div>
             <div class="info">
                 <p>Если вы замените API-ключ, вебхук нужно добавить заново.</p>
             </div>
@@ -111,7 +120,7 @@
                     <li>Число людей и срок доступа задаёте вы.</li>
                 </ol>
             </div>
-            <div class="shot-todo">СКРИНШОТ: выбор товара lava.top в тарифе тура</div>
+            <div class="shot-todo" data-alt="Тариф тура в TourBot: выбор тарифа товара lava.top и валюты">СКРИНШОТ: выбор товара lava.top в тарифе тура<br><small>alt: Тариф тура в TourBot: выбор тарифа товара lava.top и валюты</small></div>
 
             <h2 id="tourist">Где турист покупает</h2>
             <ul>
@@ -119,7 +128,7 @@
                 <li>в каталоге;</li>
                 <li>в браузерной версии тура.</li>
             </ul>
-            <div class="shot-todo">СКРИНШОТ: страница оплаты TourBot для туриста</div>
+            <div class="shot-todo" data-alt="Страница оплаты TourBot: поле email и кнопка оплаты через lava.top">СКРИНШОТ: страница оплаты TourBot для туриста<br><small>alt: Страница оплаты TourBot: поле email и кнопка оплаты через lava.top</small></div>
 
             <h2 id="refunds">Возвраты</h2>
             <p>Возвраты делаются в lava.top.</p>
