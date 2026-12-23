@@ -4,20 +4,20 @@
     <link rel="icon" href="/favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Тарифы TourBot – создавайте аудиоэкскурсии в Telegram. По факту: €1 за активацию. Подписка: €15/мес">
+    <meta name="description" content="Тарифы TourBot для аудиоэкскурсий в Telegram: от €1 за туриста или от €15 в месяц за тур. Собрать и проверить тур можно бесплатно.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tourbot.online/pricing">
     <meta property="og:title" content="Тарифы — TourBot">
-    <meta property="og:description" content="Тарифы TourBot – создавайте аудиоэкскурсии в Telegram. По факту: €1 за активацию. Подписка: €15/мес">
+    <meta property="og:description" content="Тарифы TourBot для аудиоэкскурсий в Telegram: от €1 за туриста или от €15 в месяц за тур. Собрать и проверить тур можно бесплатно.">
     <meta property="og:image" content="https://tourbot.online/logo.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://tourbot.online/pricing">
     <meta property="twitter:title" content="Тарифы — TourBot">
-    <meta property="twitter:description" content="Тарифы TourBot – создавайте аудиоэкскурсии в Telegram. По факту: €1 за активацию. Подписка: €15/мес">
+    <meta property="twitter:description" content="Тарифы TourBot для аудиоэкскурсий в Telegram: от €1 за туриста или от €15 в месяц за тур. Собрать и проверить тур можно бесплатно.">
     <meta property="twitter:image" content="https://tourbot.online/logo.png">
     
     <title>Тарифы — Tourbot</title>
@@ -179,6 +179,44 @@
             margin-bottom: 0;
         }
         
+        .region-picker label {
+            display: block;
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .region-picker select {
+            width: 100%;
+            max-width: 420px;
+            padding: 0.8rem 1rem;
+            font: inherit;
+            color: #333;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .region-picker select:focus-visible {
+            outline: 3px solid #764ba2;
+            outline-offset: 2px;
+        }
+
+        .region-picker .footnote {
+            color: #666;
+            margin: 0.8rem 0 0;
+        }
+
+        .section ol {
+            margin-left: 1.5rem;
+        }
+
+        .section li a {
+            color: #667eea;
+        }
+
         .cta-section {
             text-align: center;
             padding: 2rem;
@@ -280,7 +318,17 @@
 
     <div class="content">
         <!-- Основная таблица тарифов -->
-        <div class="pricing-table">
+        <div class="section region-picker">
+            <label for="region">Где проходит ваш тур?</label>
+            <select id="region" autocomplete="off">
+                <option value="eu" selected>ЕС и Северная Америка</option>
+                <option value="other">Другие страны</option>
+            </select>
+            <p class="footnote">Цена зависит от того, где проходит маршрут, а не от того, где вы живёте или где зарегистрировано ваше юрлицо.</p>
+            <p class="footnote">«ЕС и Северная Америка» — страны ЕС, Великобритания, Швейцария, Норвегия, США и Канада. Мексика и Сербия относятся к другим странам.</p>
+        </div>
+
+        <div class="pricing-table" aria-live="polite">
             <table>
                 <tr>
                     <th></th>
@@ -289,8 +337,8 @@
                 </tr>
                 <tr>
                     <td>Стоимость</td>
-                    <td>€1 за активацию тура</td>
-                    <td>€15/месяц</td>
+                    <td><span data-eu="€2" data-other="€1">€2</span> за туриста</td>
+                    <td><span data-eu="€25" data-other="€15">€25</span> в месяц за тур</td>
                 </tr>
                 <tr>
                     <td>Хостинг</td>
@@ -315,25 +363,47 @@
             </table>
         </div>
 
-        <!-- Что входит -->
+        <!-- Что бесплатно -->
+        <div class="section">
+            <h2>🎁 Что бесплатно</h2>
+            <ul>
+                <li><strong>Песочница.</strong> Собрать и проверить тур можно бесплатно, без ограничения по времени.</li>
+                <li><strong>Туры без закрытой части.</strong> Если весь тур открыт для туристов, вы ничего не платите.</li>
+            </ul>
+        </div>
+
+        <!-- Как это работает -->
         <div class="section">
             <h2>📦 Как это работает</h2>
 
-           <h3>По факту</h3>
-            <p>Вы пополняете баланс заранее — €1 списывается каждый раз, когда турист получает доступ к защищённой части тура.<sup>1</sup> Нет туристов — деньги не списываются. Если баланс заканчивается, бот приостанавливается до следующего пополнения.</p>
-                <div class="info-box">
-              <p><strong>Заморозка:</strong> если в течение 4 месяцев не было ни одной активации, бот автоматически отключается. Для возобновления нужно выбрать тариф заново — с новым 4-месячным периодом.</p>
+            <h3>Баланс</h3>
+            <p>Баланс ведётся в кредитах: 1 кредит = 1 €. Кредиты не сгорают и деньгами не возвращаются. Пополнить баланс можно в админ-панели, доступные суммы указаны там же.</p>
+
+            <h3>По факту</h3>
+            <p>Когда турист получает доступ к закрытой части тура, с баланса списывается <span data-eu="2 кредита" data-other="1 кредит">2 кредита</span>.<sup>1</sup> Нет туристов — нет списаний.</p>
+            <div class="info-box">
+                <p><strong>Если кредиты закончились,</strong> тур продолжает работать в долг. Когда долг достигнет 5 кредитов, новые туристы не смогут войти, пока вы не пополните баланс. Те, кто уже начал тур, спокойно его закончат.</p>
             </div>
-            <p class="footnote"><sup>1</sup> Прохождение считается один раз на каждого уникального туриста. Повторные заходы того же туриста в период действия пароля (или в том же месяце для бессрочного доступа) не тарифицируются. Заход с другого аккаунта под тем же паролем — отдельное прохождение.</p>
+            <p class="footnote"><sup>1</sup> Каждый турист считается один раз. Повторные заходы в период действия пароля (или в том же месяце, если доступ бессрочный) не тарифицируются. Вход с другого аккаунта по тому же паролю считается отдельно.</p>
 
             <h3>Подписка</h3>
-            <p>Фиксированная оплата €15 в месяц — количество активаций не ограничено. Оплата помесячно вперёд.</p>
+            <p><span data-eu="€25" data-other="€15">€25</span> в месяц за каждый тур, число туристов не ограничено. Первый платёж списывается сразу при подключении, дальше оплата помесячно вперёд.</p>
             <div class="info-box">
-                <p><strong>Первый месяц в подарок</strong> — при условии размещения упоминания TourBot в профиле бота и публикации поста о запуске. Детали фиксируются в договоре.</p>
+                <p><strong>30 дней в подарок,</strong> если вы опубликуете пост о запуске и упомянете TourBot в профиле бота. Дни начисляются после того, как мы подтвердим пост и упоминание.</p>
             </div>
 
             <h3>Смена тарифа</h3>
-            <p>Тариф выбирается на срок не менее 4 месяцев. Для смены тарифа подайте запрос не менее чем за 30 дней до желаемой даты перехода.</p>
+            <p>Подать заявку на смену тарифа можно через 90 дней после его выбора. Новый тариф начнёт действовать через 30 дней после заявки. Этот срок касается только смены тарифа: уйти из TourBot можно в любой момент.</p>
+        </div>
+
+        <!-- Как начать -->
+        <div class="section">
+            <h2>🚀 Как начать</h2>
+            <ol>
+                <li>Соберите тур в конструкторе. <a href="/guide/constructor-guide">Инструкция</a></li>
+                <li>Проверьте его в песочнице.</li>
+                <li>Выберите тариф, и тур откроется для туристов.</li>
+            </ol>
         </div>
 
         <!-- Выкуп кода -->
@@ -352,39 +422,27 @@
             </ul>
         </div>
 
-        <!-- Условия -->
-        <div class="section">
-            <h2>📋 Условия подключения</h2>
-
-            <h3>По факту</h3>
-            <ul>
-                <li>Бот собирается после первого пополнения баланса</li>
-                <li>Сроки: 2–3 рабочих дня при наличии всех материалов</li>
-                <li>Минимальное пополнение — €5</li>
-            </ul>
-
-            <h3>Подписка</h3>
-            <ul>
-                <li>Бот собирается после оплаты первого месяца (или подтверждения маркетингового условия для бесплатного месяца)</li>
-                <li>Сроки: 2–3 рабочих дня при наличии всех материалов</li>
-            </ul>
-
-            <div class="info-box">
-                <p><strong>С каждым гидом заключается рамочный договор</strong>, в котором фиксируются тариф, период и дополнительные условия.</p>
-            </div>
-        </div>
-
         <!-- CTA -->
         <div class="cta-section">
             <h2>Готовы начать?</h2>
-            <p>Свяжитесь с нами, чтобы обсудить детали и выбрать подходящий план</p>
+            <p>Соберите тур в конструкторе или напишите нам, если остались вопросы</p>
             <a href="https://t.me/natalia_kouz" target="_blank" class="cta-btn">Написать в Telegram</a>
         </div>
     </div>
 
     <footer>
         <p>Новости: <a href="https://t.me/tourbot_online" target="_blank">Telegram-канал</a> | Вопросы: <a href="https://t.me/natalia_kouz?text=У%20меня%20вопрос%20по%20тарифам%20Tourbot" target="_blank">@natalia_kouz</a></p>
-        <p style="margin-top: 0.5rem; opacity: 0.8;">Все цены указаны в EUR | Обновлено: апрель 2026</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Все цены указаны в EUR | Обновлено: декабрь 2026</p>
     </footer>
+    <script>
+        const region = document.getElementById('region');
+        function showPrices() {
+            document.querySelectorAll('[data-eu]').forEach(el => {
+                el.textContent = el.dataset[region.value];
+            });
+        }
+        region.addEventListener('change', showPrices);
+        showPrices();
+    </script>
 </body>
 </html>
