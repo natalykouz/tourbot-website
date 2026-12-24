@@ -306,6 +306,10 @@ footer {
 }
 
 @media (max-width: 768px) {
+    nav div {
+        gap: 1rem;
+    }
+
     .container {
         padding: 70px 10px 10px;
     }
