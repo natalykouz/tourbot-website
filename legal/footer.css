@@ -1,0 +1,23 @@
+/* Ссылки на юридические документы в футере всех страниц */
+.legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.legal-links a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-bottom: none;
+}
+
+.legal-links a:hover { opacity: 0.75; }
+
+/* На страницах с фиолетовым фоном, где своего футера нет */
+.legal-links-light { color: white; }
